@@ -1,0 +1,14 @@
+[project]
+name = "site-audit"
+version = "0.1.0"
+description = "Web performance audit service: runs PageSpeed Insights, stores history and compares results."
+authors = [
+    { name = "Luis Alfonso García Prieto", email = "9948377+lagp@users.noreply.github.com" }
+]
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
