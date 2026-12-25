@@ -38,3 +38,11 @@ def test_rejects_non_postgres_database_url(monkeypatch: pytest.MonkeyPatch) -> N
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_rejects_invalid_log_level(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", DATABASE_URL)
+    monkeypatch.setenv("LOG_LEVEL", "VERBOSE")
+
+    with pytest.raises(ValidationError, match="log_level"):
+        Settings(_env_file=None)
