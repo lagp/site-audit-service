@@ -3,7 +3,7 @@
 # --- Build stage: resolve and install dependencies with uv -------------------
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev --no-editable
 
 # --- Runtime stage: only Python and the virtual environment ------------------
-FROM python:3.14-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 
